@@ -6,15 +6,15 @@ public class Book
     public string? Author { get; set; }
     public string? Publisher { get; set; }
     public int year { get; set; }
-    public List<string> tags { get; set; }
-    public List<BookCopy> Copies { get; set; }
+    public List<string> tags { get; set; } = new List<string>();
+    public List<BookCopy> Copies { get; set; } = new List<BookCopy>();
 
     public Book() 
     {
        
     }
     public Book(string title, string isbn, string author, string publisher
-        , int year, List<string> tags, List<BookCopy> copies)
+        , int year, List<string> tags )
     {
         Title = title;
         ISBN = isbn;
@@ -22,7 +22,8 @@ public class Book
         Publisher = publisher;
         this.year = year;
         this.tags = tags;
-        Copies = copies;
+        
+        
     }
 
     public void AddCopy(BookCopy copy)
@@ -37,6 +38,8 @@ public class Book
     public List<BookCopy> GetAvailableCopies() => Copies.Where(c => c.Status == BookStatus.Available).ToList(); // <BookCopy>
 
     public bool IsAvailable() => Copies.Any(c => c.Status == BookStatus.Available);
+
+    public override string ToString() => $"Title: {Title}, Author: {Author}, ISBN: {ISBN}";
 }
 public class BookCopy
 {

@@ -9,7 +9,7 @@ public class Member
     public string? Name { get; set; }
     public string? Email { get; set; }
     public string? PhoneNumber { get; set; }
-    public List<BorrowRecord>? BorrowRecords { get; set; }
+    public List<BorrowRecord>? BorrowRecords { get; set; } = new List<BorrowRecord>();
 
     public Member() { }
 
@@ -28,6 +28,7 @@ public class Member
     {
         BorrowRecords?.Remove(record);
     }
+
 }
 
 public class BorrowRecord
@@ -38,17 +39,17 @@ public class BorrowRecord
     public DateTime BorrowDate { get; set; }
     public DateTime DueDate { get; set; }
     public DateTime? ReturnDate { get; set; }
-    public float fineAmount { get; set; }
+    public static float fineAmount { get; set; }
 
     public BorrowRecord() { }
-    public BorrowRecord(int borrowRecordId, Member member, BookCopy bookCopy, DateTime borrowDate, DateTime dueDate, float fineAmount)
+    public BorrowRecord(int borrowRecordId, Member member, BookCopy bookCopy, DateTime borrowDate, DateTime dueDate)
      {
           BorrowRecordId = borrowRecordId;
           Member = member;
           BookCopy = bookCopy;
           BorrowDate = borrowDate;
           DueDate = dueDate;
-          this.fineAmount = fineAmount;
+          fineAmount = 5;
     }
 
     bool IsOverdue() => ReturnDate == null && DateTime.Now > DueDate;
@@ -67,8 +68,18 @@ public class StudentMember : Member
 
     public int MaxBooksAllowed { get; set; } 
 
-    public StudentMember(int maxBook): base(){ 
+    public StudentMember(int memberId, string name, string email, string phoneNumber, int maxBook): base(memberId,name,email,phoneNumber){ 
     MaxBooksAllowed = maxBook;
+    }
+
+    public override string ToString()
+    {
+        var borrowedBooks = BorrowRecords != null ? string.Join(", ", BorrowRecords
+            .Select(br => br.BookCopy?.Book?.Title)) : "None";
+        var output = "StudentMember: " + Name + ", MaxBooksAllowed: " + MaxBooksAllowed
+            + "\n"+$"Borrow Books are: {borrowedBooks}";
+
+        return output ;
     }
 }
 

@@ -29,5 +29,15 @@ namespace Domain
             return book;
         }
 
+        public override string ToString()
+        {
+            StringBuilder sb = new StringBuilder();
+            foreach (var book in Books.Values)
+            {
+                sb.AppendLine($"Title: {book.Title}, Author: {book.Author}, ISBN: {book.ISBN}");
+            }
+            return sb.ToString();
+        }
+
     }
 }
